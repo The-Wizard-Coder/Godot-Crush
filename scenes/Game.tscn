@@ -1,0 +1,82 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwhk28a0n1wrr"]
+
+[ext_resource type="Script" uid="uid://crdyx6yilcyh7" path="res://scripts/game.gd" id="1_ibkli"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_ibkli")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+offset_left = 288.0
+offset_top = 76.0
+offset_right = 928.0
+offset_bottom = 716.0
+columns = 8
+
+[node name="GUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="score" type="Label" parent="GUI"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 22.0
+offset_right = 245.0
+offset_bottom = 67.0
+theme_override_font_sizes/font_size = 32
+text = "SCORE: 100"
+
+[node name="timer" type="Label" parent="GUI"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 76.0
+offset_right = 245.0
+offset_bottom = 121.0
+theme_override_font_sizes/font_size = 32
+text = "Time: 100"
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1024.0
+offset_bottom = 768.0
+
+[node name="bg" type="ColorRect" parent="Menu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3291585, 0.32915834, 0.3291584, 0.9843137)
+
+[node name="Label" type="Label" parent="Menu"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -155.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.61707276, 0.7778417, 1, 1)
+theme_override_font_sizes/font_size = 45
+text = "Godot Crush"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Menu"]
+layout_mode = 0
+offset_left = 348.0
+offset_top = 310.0
+offset_right = 678.0
+offset_bottom = 376.0
+theme_override_font_sizes/font_size = 42
+text = "Play Game"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Menu/Button" to="." method="_on_button_pressed"]
